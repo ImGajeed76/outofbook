@@ -1,42 +1,38 @@
-# sv
+# Out of Book
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Wordle-style chess opening trainer. Pick an opening, play the canonical
+theory move at every ply, one wrong move ends the run. Two modes:
+**Practice** (free, randomized) and **Daily** (one shared puzzle per
+local date, deterministic, share text in plain text).
 
-## Creating a project
+Three terminal states per run: `RUN_ACTIVE`, `RUN_OVER_FAIL`,
+`RUN_OVER_OUT_OF_BOOK`. The player can never go OOB; only the bot can,
+when there's no plausible human move at the current position.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Status
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Early. Working but not finished. The Lichess opening explorer
+[now requires authentication](https://github.com/lichess-org/lila/issues/19610)
+so the current build needs a personal Lichess API token (paste it at
+`/settings`). The next iteration is moving to a precomputed local
+opening database so no auth or runtime API is needed.
 
-To recreate this project with the same configuration:
+## Stack
 
-```sh
-# recreate this project
-bun x sv@0.15.2 create --template minimal --types ts --add tailwindcss="plugins:typography,forms" --install bun .
-```
+SvelteKit, Svelte 5 runes, Tailwind CSS 4, shadcn-svelte, Lucide icons,
+[chessground](https://github.com/lichess-org/chessground), chess.js.
+Bun for tooling. Adapter-static, prerendered.
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+## Local development
 
 ```sh
-npm run build
+bun install
+bun run dev      # dev server
+bun run check    # Prettier + ESLint + svelte-check
+bun run format   # auto-format
+bun run build    # prerendered static build
 ```
 
-You can preview the production build with `npm run preview`.
+## License
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+MIT. See [LICENSE](LICENSE).
