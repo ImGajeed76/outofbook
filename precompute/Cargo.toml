@@ -1,0 +1,30 @@
+[package]
+name = "precompute"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "etl"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+[dependencies]
+pgn-reader = "0.26"
+shakmaty = "0.27"
+zstd = "0.13"
+indicatif = "0.17"
+crossbeam-channel = "0.5"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+rustc-hash = "2"
+byteorder = "1"
+memmap2 = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }

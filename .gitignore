@@ -24,3 +24,20 @@ vite.config.ts.timestamp-*
 
 # Local scratch (planning notes, drafts, throwaway scripts)
 /tmp
+
+# Precompute pipeline scratch (raw dumps, generated DB, build artifacts)
+/precompute/data/raw
+/precompute/data/*.bin
+/precompute/data/*.meta
+/precompute/data/*.json
+/precompute/data/*.log
+/precompute/data/segments
+/precompute/data/*.sqlite
+/precompute/data/*.sqlite-wal
+/precompute/data/*.sqlite-shm
+/precompute/target
+/precompute/Cargo.lock
+
+# Top-level rust-analyzer scratch
+/target
+

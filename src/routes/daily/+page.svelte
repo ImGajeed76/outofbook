@@ -1,6 +1,7 @@
 <script lang="ts">
   import DailyLocked from "$lib/components/daily-locked.svelte";
   import DailySetup from "$lib/components/daily-setup.svelte";
+  import DatasetGate from "$lib/components/dataset-gate.svelte";
   import GameView from "$lib/components/game-view.svelte";
   import { localDateString } from "$lib/game/daily";
   import { readDailyResult, writeDailyResult } from "$lib/game/persistence";
@@ -43,10 +44,12 @@
   );
 </script>
 
-{#if isPlayingTodaysDaily}
-  <GameView />
-{:else if result}
-  <DailyLocked {result} />
-{:else}
-  <DailySetup {today} />
-{/if}
+<DatasetGate>
+  {#if isPlayingTodaysDaily}
+    <GameView />
+  {:else if result}
+    <DailyLocked {result} />
+  {:else}
+    <DailySetup {today} />
+  {/if}
+</DatasetGate>

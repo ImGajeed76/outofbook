@@ -2,3 +2,5 @@
 build
 node_modules
 bun.lock
+precompute
+static/tree.ndjson.gz
